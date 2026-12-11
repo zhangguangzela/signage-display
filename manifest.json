@@ -1,0 +1,427 @@
+{
+  "generated_at": "2026-12-11T05:50:55+00:00",
+  "version": 3,
+  "devices": {
+    "TV-FE49": {
+      "name": "4号厅 737#1",
+      "enabled": true,
+      "deck": "TV-FE49",
+      "default_playlist": "TV-FE49",
+      "speed": 10,
+      "transition": "fade",
+      "mode": "always",
+      "windows": []
+    },
+    "TV-7f3a": {
+      "name": "3号厅 C909",
+      "enabled": true,
+      "deck": "TV-7f3a",
+      "default_playlist": "TV-7f3a",
+      "speed": 10,
+      "transition": "fade",
+      "mode": "always",
+      "windows": []
+    },
+    "TV-A70B": {
+      "name": "2号厅 A350",
+      "enabled": true,
+      "deck": "TV-A70B",
+      "default_playlist": "TV-A70B",
+      "speed": 10,
+      "transition": "fade",
+      "mode": "always",
+      "windows": []
+    },
+    "TV-7372": {
+      "name": "2号厅 737#2",
+      "enabled": true,
+      "deck": "TV-7372",
+      "default_playlist": "TV-7372",
+      "speed": 10,
+      "transition": "fade",
+      "mode": "always",
+      "windows": []
+    },
+    "TV-FE99": {
+      "name": "5号厅 A320#18",
+      "enabled": true,
+      "deck": "TV-FE99",
+      "default_playlist": "TV-FE99",
+      "speed": 10,
+      "transition": "fade",
+      "mode": "always",
+      "windows": []
+    }
+  },
+  "playlists": {
+    "1": {
+      "version": "079dfa4f2a47c663",
+      "items": [
+        {
+          "key": "decks/1/slide-001.png",
+          "duration": 10
+        }
+      ]
+    },
+    "TV-7372": {
+      "version": "840da1f91edccbfa",
+      "items": [
+        {
+          "key": "decks/TV-7372/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-008.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-009.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7372/slide-010.png",
+          "duration": 10
+        }
+      ]
+    },
+    "TV-7f3a": {
+      "version": "d58aa28c7376320f",
+      "items": [
+        {
+          "key": "decks/TV-7f3a/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-008.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-009.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-010.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-7f3a/slide-011.png",
+          "duration": 10
+        }
+      ]
+    },
+    "TV-83EE": {
+      "version": "df43ad3fcb149ffc",
+      "items": [
+        {
+          "key": "decks/TV-83EE/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-83EE/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-83EE/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-83EE/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-83EE/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-83EE/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-83EE/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-83EE/slide-008.png",
+          "duration": 10
+        }
+      ]
+    },
+    "TV-A70B": {
+      "version": "6bd5fda6a3120e91",
+      "items": [
+        {
+          "key": "decks/TV-A70B/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-008.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-009.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-010.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-011.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-A70B/slide-012.png",
+          "duration": 10
+        }
+      ]
+    },
+    "TV-FE49": {
+      "version": "8bba55dda4c7980b",
+      "items": [
+        {
+          "key": "decks/TV-FE49/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-008.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-009.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-010.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-011.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-012.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE49/slide-013.png",
+          "duration": 10
+        }
+      ]
+    },
+    "TV-FE99": {
+      "version": "c20657d0886e6d2c",
+      "items": [
+        {
+          "key": "decks/TV-FE99/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE99/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE99/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE99/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE99/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE99/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE99/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/TV-FE99/slide-008.png",
+          "duration": 10
+        }
+      ]
+    },
+    "lobby": {
+      "version": "004b654231bb28e7",
+      "items": [
+        {
+          "key": "decks/lobby/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-008.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/lobby/slide-009.png",
+          "duration": 10
+        }
+      ]
+    },
+    "tv-1": {
+      "version": "004b654231bb28e7",
+      "items": [
+        {
+          "key": "decks/tv-1/slide-001.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-002.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-003.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-004.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-005.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-006.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-007.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-008.png",
+          "duration": 10
+        },
+        {
+          "key": "decks/tv-1/slide-009.png",
+          "duration": 10
+        }
+      ]
+    }
+  }
+}

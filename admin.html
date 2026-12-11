@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>南航科技看板管理后台</title>
+  <link rel="stylesheet" href="styles.css?v=20261209b">
+</head>
+<body>
+<div class="shell">
+  <section id="login" class="panel login-panel">
+    <div class="brand brand-login">
+      <div class="brand-mark">
+        <div class="brand-logo"><img src="assets/logo.png" alt="南航科技"></div>
+        <div class="brand-dev">Developed by 章光泽（320178）</div>
+      </div>
+      <div class="brand-copy">
+        <h1>南航科技看板管理后台</h1>
+        <div class="muted small">电视内容与播放管理</div>
+      </div>
+    </div>
+    <p class="muted">用用户名和密码登录。第一次使用请先 <a href="setup.html">设置管理员账号</a>。</p>
+    <form id="login-form">
+      <label>用户名
+        <input id="username" type="text" autocomplete="username" value="admin">
+      </label>
+      <label>密码
+        <input id="password" type="password" autocomplete="current-password">
+      </label>
+      <button id="login-button" class="primary" type="submit">登录</button>
+    </form>
+    <div id="login-error" class="status error"></div>
+    <p class="muted small">登录状态只保存在本浏览器；密码不上传、不保存。忘记密码：<a href="setup.html">重新设置</a>。</p>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="topbar panel">
+      <div class="brand">
+        <div class="brand-mark">
+          <div class="brand-logo"><img src="assets/logo.png" alt="南航科技"></div>
+          <div class="brand-dev">Developed by 章光泽（320178）</div>
+        </div>
+        <div class="brand-copy">
+          <h1>南航科技看板管理后台</h1>
+          <div id="whoami" class="muted small"></div>
+        </div>
+      </div>
+      <div class="row">
+        <span id="live-status" class="live-pill">实时状态：连接中…</span>
+        <a id="apk-link" class="button primary" href="SignagePlayer.apk" download>下载安卓 APK</a>
+        <button id="refresh" type="button">刷新</button>
+        <button id="logout" type="button">退出</button>
+      </div>
+    </div>
+
+    <div id="auth-warning" class="panel banner hidden">
+      <strong>还在用初始密码。</strong>请到下面的“账号与密码”改成你自己的密码。
+      <a href="#account">去修改</a>
+    </div>
+
+    <div id="global-status" class="status"></div>
+
+    <section class="panel">
+      <div class="row space">
+        <div>
+          <h2>电视</h2>
+          <div id="live-summary" class="muted small">加载中…</div>
+        </div>
+        <div class="row">
+          <button id="save-all" class="primary" type="button">保存全部</button>
+          <button id="add-device" type="button">+ 手动添加</button>
+          <button id="expand-all" type="button">展开设置</button>
+          <button id="collapse-all" type="button">收起设置</button>
+        </div>
+      </div>
+      <p class="muted small">每张卡片显示这台电视此刻真实播放的画面、在第几页、是否在线。电视每 20 秒上报一次状态。</p>
+
+      <div id="discovered" class="discovered hidden"></div>
+
+      <div class="quick-add">
+        <input id="quick-code" type="text" placeholder="电视右下角编号，例如 TV-7F3A">
+        <button id="quick-add" type="button">按编号添加</button>
+        <span id="quick-status" class="status"></span>
+      </div>
+      <div id="devices" class="device-grid"><div class="muted">加载中…</div></div>
+      <div id="devices-status" class="status"></div>
+    </section>
+
+    <section id="account" class="panel">
+      <h2>账号与密码</h2>
+      <p class="muted">修改后自动保存并生效；当前登录不会中断。</p>
+      <div class="row">
+        <button id="show-password" type="button">修改用户名/密码</button>
+      </div>
+      <div id="password-panel" class="hidden">
+        <div class="form-grid">
+          <label>用户名
+            <input id="new-username" type="text" autocomplete="username">
+          </label>
+          <label>新密码（至少 10 位）
+            <input id="new-password" type="password" autocomplete="new-password">
+          </label>
+          <label>再输一次
+            <input id="new-password2" type="password" autocomplete="new-password">
+          </label>
+        </div>
+        <button id="save-password" class="primary" type="button">保存账号</button>
+        <div id="password-status" class="status"></div>
+      </div>
+      <p class="muted small">安全提示：登录信息是加密保存的公开文件，密码是唯一防线。建议用 12 位以上密码并定期更换。</p>
+    </section>
+
+    <section class="panel">
+      <h2>怎么给新电视装</h2>
+      <ol class="muted small">
+        <li>点上面“下载安卓 APK”，用 U 盘或 adb 装到电视。</li>
+        <li>第一次打开会生成一个编号（如 <code>TV-7F3A</code>），显示在电视右下角。</li>
+        <li>这台电视会自动出现在上方“发现新电视”里，点“添加”即可；也可以在这里输入编号添加。</li>
+        <li>添加后它只播你给它上传的那份 PPT。需要换地址时在电视上按 BACK 三次粘贴；最后设为默认桌面、关闭休眠。</li>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<div id="preview-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card preview-card">
+    <div class="row space">
+      <div>
+        <h2 id="preview-title">预览</h2>
+        <div id="preview-meta" class="muted small"></div>
+      </div>
+      <button id="preview-close" type="button">关闭</button>
+    </div>
+    <div class="preview-stage"><img id="preview-image" alt=""></div>
+    <div class="row">
+      <button id="preview-prev" type="button">上一页</button>
+      <button id="preview-play" class="primary" type="button">暂停</button>
+      <button id="preview-next" type="button">下一页</button>
+      <span id="preview-counter" class="muted small"></span>
+    </div>
+    <div id="preview-thumbs" class="preview-thumbs"></div>
+  </div>
+</div>
+
+<div id="add-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2>手动添加电视</h2>
+    <label>显示名称
+      <input id="new-device-name" type="text" placeholder="例如：车间门口">
+    </label>
+    <label>电视编号（APK 右下角显示，创建后不要改）
+      <input id="new-device-id" type="text" placeholder="例如：TV-7F3A">
+    </label>
+    <p class="muted small">编号只能用字母/数字/-/_，最多 40 字。添加后给它上传 PPT 即可播放。</p>
+    <div class="row">
+      <button id="create-device" class="primary" type="button">添加</button>
+      <button id="cancel-device" type="button">取消</button>
+    </div>
+    <div id="new-device-error" class="status error"></div>
+  </div>
+</div>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/mqtt.min.js?v=20261209b"></script>
+<script src="status.js?v=20261209b"></script>
+<script src="auth.js?v=20261209b"></script>
+<script src="api.js?v=20261209b"></script>
+<script src="admin.js?v=20261210a"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>看板播放</title>
+  <link rel="stylesheet" href="styles.css?v=20261211">
+  <style>
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; cursor: none; }
+    #stage {
+      position: fixed; inset: 0; background: #000; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* The frame is always 16:9. player.js resizes it to the largest
+       16:9 rectangle that fits the TV, so the slide is never stretched. */
+    #frame {
+      position: relative; width: 100vw; height: 56.25vw;
+      max-width: 100vw; max-height: 100vh; background: #000; overflow: hidden;
+    }
+    #frame img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; object-position: center; background: #000;
+      opacity: 0; transition: opacity 600ms ease;
+    }
+    #frame img.visible { opacity: 1; }
+    #frame.no-transition img { transition: none; }
+    #status {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      color: #e9eff7; background: rgba(7,20,38,.86); border: 1px solid rgba(120,160,205,.34);
+      box-shadow: 0 14px 44px rgba(0,0,0,.55);
+      border-radius: 12px; padding: 14px 18px; max-width: 80vw; text-align: center;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      z-index: 10;
+    }
+    #status.hidden { display: none; }
+    #status small { color: #9db2c9; display: block; margin-top: 6px; }
+    #badge {
+      position: fixed; right: 12px; bottom: 10px; max-width: 80vw;
+      color: rgba(150,170,195,.55); font-size: 11px; line-height: 1.3;
+      z-index: 5; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #standby {
+      position: fixed; inset: 0; z-index: 8;
+      background:
+        radial-gradient(1100px 520px at 50% 28%, rgba(0,139,203,.18), transparent 68%),
+        radial-gradient(circle at 50% 35%, #143a6b 0%, #050b16 66%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #eaf1f9; padding: 6vw;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    #standby.hidden { display: none; }
+    #standby .standby-mark {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+      background: #fff; color: #0b2a54; border-radius: 12px; padding: 10px 20px;
+      font-weight: 800; font-size: clamp(18px, 2.2vw, 30px); letter-spacing: .06em;
+      box-shadow: 0 10px 34px rgba(0,0,0,.45);
+    }
+    #standby .standby-mark::before {
+      content: ""; width: .62em; height: .62em; border-radius: 50%;
+      background: #c8102e; flex: 0 0 auto;
+    }
+    #standby-title { margin-top: 4vh; font-size: clamp(20px, 2.6vw, 40px); font-weight: 700; color: #fff; }
+    #standby-detail { margin-top: 1.2vh; color: #9cc0e4; font-size: clamp(13px, 1.3vw, 20px); }
+    #standby-clock {
+      margin-top: 4vh; font-variant-numeric: tabular-nums; font-weight: 300;
+      font-size: clamp(40px, 7vw, 110px); color: #d9e7f8; letter-spacing: .04em;
+    }
+    #hud {
+      position: fixed; left: 50%; bottom: 5%; transform: translateX(-50%) translateY(6px);
+      z-index: 12; display: flex; align-items: center; gap: 12px;
+      padding: 9px 16px; border-radius: 999px;
+      background: rgba(7,20,38,.87); border: 1px solid rgba(120,160,205,.36);
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      color: #e9eff7; white-space: nowrap;
+      font: 14px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      opacity: 0; transition: opacity 220ms ease, transform 220ms ease;
+    }
+    #hud.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #hud.hidden { display: none; }
+    #hud-state {
+      font-weight: 700; color: #fff; background: #0b2a54;
+      border-radius: 999px; padding: 3px 10px; font-size: 13px;
+    }
+    #hud-keys { color: #9cc0e4; }
+    #hud-info { color: #cfe0f2; font-variant-numeric: tabular-nums; }
+    #paused {
+      position: fixed; left: 50%; top: 4%; transform: translateX(-50%);
+      z-index: 11; padding: 7px 14px; border-radius: 999px;
+      background: rgba(200,16,46,.92); color: #fff; font-weight: 700; font-size: 13px;
+      letter-spacing: .04em;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    #paused.hidden { display: none; }
+  </style>
+</head>
+<body>
+<div id="stage">
+  <div id="frame">
+    <img id="slide-a" alt="">
+    <img id="slide-b" alt="">
+  </div>
+</div>
+<div id="standby" class="hidden">
+  <div class="standby-mark">南航科技</div>
+  <div id="standby-title">非播放时段</div>
+  <div id="standby-detail"></div>
+  <div id="standby-clock"></div>
+</div>
+<div id="hud" class="hidden">
+  <span id="hud-state">播放中</span>
+  <span id="hud-keys">← → 翻页 · OK 暂停 · 数字跳页 · ↑ 信息</span>
+  <span id="hud-info"></span>
+</div>
+<div id="paused" class="hidden">⏸ 已暂停 · 按 OK 继续</div>
+<div id="status">正在加载…</div>
+<div id="badge"></div>
+<script src="vendor/mqtt.min.js?v=20261209b"></script>
+<script src="status.js?v=20261211"></script>
+<script src="player.js?v=20261211"></script>
+</body>
+</html>

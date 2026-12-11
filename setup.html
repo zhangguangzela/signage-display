@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>南航科技看板管理后台 · 设置登录</title>
+  <link rel="stylesheet" href="styles.css?v=20261209b">
+</head>
+<body>
+<div class="shell narrow">
+  <div class="panel">
+    <div class="brand brand-login">
+      <div class="brand-mark">
+        <div class="brand-logo"><img src="assets/logo.png" alt="南航科技"></div>
+        <div class="brand-dev">Developed by 章光泽（320178）</div>
+      </div>
+      <div class="brand-copy">
+        <h1>南航科技看板管理后台</h1>
+        <div class="muted small">设置登录</div>
+      </div>
+    </div>
+    <p class="muted">第一次使用或忘记密码时，在这里填一次管理员密钥，并设置用户名和密码。以后打开后台只用用户名和密码。</p>
+    <div id="auth-state" class="status"></div>
+
+    <label>管理员密钥（由系统管理员提供）
+      <input id="pat" type="password" placeholder="粘贴管理员提供的密钥" autocomplete="off">
+    </label>
+    <label>用户名
+      <input id="username" type="text" value="admin" autocomplete="username">
+    </label>
+    <label>新密码（至少 10 位）
+      <input id="password" type="password" autocomplete="new-password">
+    </label>
+    <label>再输一次密码
+      <input id="password2" type="password" autocomplete="new-password">
+    </label>
+    <button id="save" class="primary" type="button">保存登录设置</button>
+    <div id="status" class="status"></div>
+
+    <p class="muted small">密钥会加密保存，密码不会上传；但保存后的文件是公开的，密码是唯一防线，请用强密码。忘记密码可回到本页重新设置。</p>
+    <p class="muted small"><a href="admin.html">返回后台登录</a></p>
+  </div>
+</div>
+<script src="auth.js?v=20261209b"></script>
+<script src="api.js?v=20261209b"></script>
+<script src="setup.js?v=20261209b"></script>
+</body>
+</html>
