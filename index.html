@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>南航科技看板</title>
+  <link rel="stylesheet" href="styles.css?v=20261209b">
+</head>
+<body>
+<div class="shell">
+  <div class="panel">
+    <div class="brand brand-login">
+      <div class="brand-mark">
+        <div class="brand-logo"><img src="assets/logo.png" alt="南航科技"></div>
+        <div class="brand-dev">Developed by 章光泽（320178）</div>
+      </div>
+      <div class="brand-copy">
+        <h1>南航科技看板</h1>
+        <div class="muted small">电视看板播放与管理</div>
+      </div>
+    </div>
+    <ul>
+      <li><a href="admin.html">管理后台</a>（用户名 + 密码）</li>
+      <li><a id="apk-link" href="SignagePlayer.apk" download>下载安卓 APK</a></li>
+    </ul>
+    <p class="muted">播放地址形如 <code>player.html?device=lobby</code>。每台电视只播放给它上传的那份 PPT。</p>
+  </div>
+</div>
+<script>
+  // 下载文件名带版本日期（apk.json 由 scripts/publish-apk.sh 生成）
+  fetch("apk.json", { cache: "no-store" })
+    .then(function (response) { return response.ok ? response.json() : null; })
+    .then(function (info) {
+      if (!info || !info.file) return;
+      var link = document.getElementById("apk-link");
+      if (!link) return;
+      link.href = info.file;
+      link.setAttribute("download", info.file);
+      var tag = [];
+      if (info.version) tag.push("v" + info.version);
+      if (info.date) tag.push(info.date);
+      if (tag.length) link.textContent = "下载安卓 APK（" + tag.join(" · ") + "）";
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
